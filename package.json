@@ -1,0 +1,13 @@
+{
+  "name": "hackebein.dependency-finder",
+  "displayName": "Hackebein's Dependency Finder",
+  "version": "1.0.0",
+  "unity": "2022.3",
+  "description": "Find and install missing Unity dependencies.",
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  },
+  "author": {
+    "name": "Hackebein"
+  }
+}
