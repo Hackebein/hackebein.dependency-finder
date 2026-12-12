@@ -1,0 +1,36 @@
+name: Publish stable VPM release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published stable tag to retry
+        required: true
+        type: string
+      validate_only:
+        description: Check both listings without uploading
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish-vpmm:
+    if: >-
+      (github.event_name == 'release' && !github.event.release.prerelease) ||
+      (github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    environment: vpm-release
+    concurrency:
+      group: vpm-release-${{ inputs.tag || github.event.release.tag_name }}
+      cancel-in-progress: false
+    steps:
+      - uses: Hackebein/hackebein.vpm.packager/.github/actions/publish-vpmm@3a16939758ad22ea1ff5c1d0dc991caf8cd25898
+        with:
+          tag: ${{ inputs.tag || github.event.release.tag_name }}
+          validate-only: ${{ inputs.validate_only && 'true' || 'false' }}
+        env:
+          VPMM_API_KEY: ${{ secrets.VPMM_API_KEY }}
